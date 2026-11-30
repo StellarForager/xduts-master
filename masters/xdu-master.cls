@@ -48,6 +48,23 @@
   }
   { ctexbook }
 \LoadClass { ctexbook }
+% Suppress running heads and folios on versos inserted by openright.
+\RenewDocumentCommand \cleardoublepage { }
+  {
+    \clearpage
+    \if@twoside
+      \ifodd\c@page
+      \else
+        \hbox{}
+        \thispagestyle{empty}
+        \newpage
+        \if@twocolumn
+          \hbox{}
+          \newpage
+        \fi
+      \fi
+    \fi
+  }
 \RequirePackage { geometry        }
 \geometry       { paper = a4paper }
 \RequirePackage { fancyhdr        }
