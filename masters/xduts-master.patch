@@ -126,7 +126,7 @@
  \str_new:N \l__xdu_supv_ii_t_en_str
 -\ctex_at_end_preamble:n
 +\cs_new_protected:Npn \__xdu_clear_review_info:
-+  {
+   {
 +    \bool_if:NT \l__xdu_anon_bool
 +      {
 +        \tl_clear:N \l__xdu_author_str
@@ -146,7 +146,7 @@
 +      }
 +  }
 +\cs_new_protected:Npn \__xdu_prepare_supervisors:
-   {
++  {
 +    \str_set:Nx \l__xdu_supv_str    { \clist_item:Nn \l__xdu_supv_clist { 1 } }
 +    \str_set:Nx \l__xdu_supv_ii_str { \clist_item:Nn \l__xdu_supv_clist { 2 } }
      \str_set:Nx \l__xdu_supv_en_str
@@ -556,29 +556,12 @@
  \cs_new:Npn \__xdu_en_month:n #1
    {
      \str_case:Vn #1
-@@ -1915,474 +1952,274 @@
+@@ -1915,474 +1952,295 @@
          \clist_item:Nn \l__xdu_submit_date_clist { 1 }
        }
    }
 -\cs_new:Npn \__xdu_cover_author_info:
-+% Word positions are in physical PostScript points, relative to the A4 sheet.
-+% The baseline of the first line in each block is the reference position.
-+\cs_new_protected:Npn \__xdu_form_block:nnnn #1#2#3#4
-+  {
-+    \put (#1,-#2)
-+      { \parbox [t] {#3bp} { \dim_zero:N \parskip #4 \par } }
-+  }
-+
-+\cs_new_protected:Npn \__xdu_form_page:n #1
-+  {
-+    \AddToHookNext { shipout/foreground }
-+      { \group_begin: \dim_set:Nn \unitlength { 1bp } #1 \group_end: }
-+    \null
-+    \cleardoublepage
-+  }
-+
-+\cs_new_protected:Npn \__xdu_cover_field:nn #1#2
-   {
+-  {
 -    \rmfamily \zihao { 4 }
 -    \dim_new:N \l__xdu_cover_author_info_dim
 -    \dim_set:Nn \l__xdu_cover_author_info_dim { 7em }
@@ -624,7 +607,38 @@
 -          { \l__xdu_cover_author_info_dim }
 -          { \l__xdu_supv_ent_str \enskip \l__xdu_supv_ent_t_str }
 -      }
--      {
++% Word positions are in physical PostScript points, relative to the A4 sheet.
++% The baseline of the first line in each block is the reference position.
++\cs_new_protected:Npn \__xdu_form_block:nnnn #1#2#3#4
++  {
++    \put (#1,-#2)
++      { \parbox [t] {#3bp} { \dim_zero:N \parskip #4 \par } }
++  }
++
++\cs_new_protected:Npn \__xdu_form_page:n #1
++  {
++    \AddToHookNext { shipout/foreground }
++      { \group_begin: \dim_set:Nn \unitlength { 1bp } #1 \group_end: }
++    \null
++    \cleardoublepage
++  }
++
++\dim_new:N \l__xdu_cover_value_dim
++\dim_new:N \l__xdu_cover_measure_dim
++\cs_new_protected:Npn \__xdu_cover_measure:n #1
++  {
++    \__xdu_get_text_width:Nn \l__xdu_cover_measure_dim { #1 }
++    \dim_set:Nn \l__xdu_cover_value_dim
++      { \dim_max:nn { \l__xdu_cover_value_dim } { \l__xdu_cover_measure_dim } }
++  }
++
++\cs_new_protected:Npn \__xdu_cover_field:nnn #1#2#3
++  {
++    \noindent
++    \hbox_to_wd:nn { #1 } { \CJKfamily { \CJKsfdefault } #2 \hfil }
++    \skip_horizontal:n { 0.5em }
++    \__xdu_uline:n
+       {
 -        \__xdu_cover_ii:nnnn { 9em } { 指导教师姓名、职称 }
 -          { \l__xdu_cover_author_info_dim }
 -          { \l__xdu_supv_str \enskip \l__xdu_supv_t_str }
@@ -633,9 +647,10 @@
 -            \__xdu_cover_ii:nnnn { 9em } { }
 -              { \l__xdu_cover_author_info_dim }
 -              { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str }
-+    { \CJKfamily { \CJKsfdefault } #1 }
-+    \enskip
-+    \__xdu_uline:n { #2 \rule[-2bp]{0pt}{0pt} \hspace{2em} }
++        \skip_horizontal:n { 9em - #1 }
++        \hbox_to_wd:nn { \l__xdu_cover_value_dim }
++          { \hfil #3 \rule[-2bp]{0pt}{0pt} \hfil }
++      }
 +    \par
 +  }
 +
@@ -646,23 +661,29 @@
 +        \__xdu_form_block:nnnn { 99.2 } { \bool_if:NTF \l__xdu_pro { 520.2 } { 548.5 } } { 425.2 }
 +          { \centering \rmfamily \bfseries \zihao { 2 } \dim_set:Nn \baselineskip { 30bp }
 +            \l__xdu_title_tl }
-+        \__xdu_form_block:nnnn { 170.1 } { \bool_if:NTF \l__xdu_pro { 633.6 } { 676.1 } } { 300 }
++        \__xdu_form_block:nnnn { 0 } { \bool_if:NTF \l__xdu_pro { 633.6 } { 676.1 } } { 595.27559 }
 +          {
-+            \rmfamily \bfseries \zihao { 4 } \dim_set:Nn \baselineskip { 30bp }
-+            \__xdu_cover_field:nn { 作者姓名 } { \l__xdu_author_str }
-+            \__xdu_cover_field:nn
++            \centering \rmfamily \bfseries \zihao { 4 } \dim_set:Nn \baselineskip { 30bp }
++            \dim_zero:N \l__xdu_cover_value_dim
++            \__xdu_cover_measure:n { \l__xdu_author_str }
++            \__xdu_cover_measure:n { \l__xdu_degree_str }
++            \__xdu_cover_measure:n { \l__xdu_supv_str \enskip \l__xdu_supv_t_str }
++            \str_if_empty:NF \l__xdu_supv_ii_str
++              { \__xdu_cover_measure:n { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str } }
++            \tl_if_empty:NF \l__xdu_supv_ent_str
++              { \__xdu_cover_measure:n { \l__xdu_supv_ent_str \enskip \l__xdu_supv_ent_t_str } }
++            \dim_add:Nn \l__xdu_cover_value_dim { 3em }
++            \__xdu_cover_field:nnn { 4em } { 作者姓名 } { \l__xdu_author_str }
++            \__xdu_cover_field:nnn { 9em }
 +              { \bool_if:NTF \l__xdu_pro { 学校导师姓名、职称 } { 指导教师姓名、职称 } }
 +              { \l__xdu_supv_str \enskip \l__xdu_supv_t_str }
 +            \str_if_empty:NF \l__xdu_supv_ii_str
-+              {
-+                \par\hspace{9em}\enskip
-+                \__xdu_uline:n { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str \hspace{2em} }
-+                \par
-+              }
++              { \__xdu_cover_field:nnn { 9em } { }
++                  { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str } }
 +            \tl_if_empty:NF \l__xdu_supv_ent_str
-+              { \__xdu_cover_field:nn { 企业导师姓名、职称 }
++              { \__xdu_cover_field:nnn { 9em } { 企业导师姓名、职称 }
 +                  { \l__xdu_supv_ent_str \enskip \l__xdu_supv_ent_t_str } }
-+            \__xdu_cover_field:nn { 申请学位类别 } { \l__xdu_degree_str }
++            \__xdu_cover_field:nnn { 6em } { 申请学位类别 } { \l__xdu_degree_str }
            }
        }
 -    \__xdu_cover_ii:nnnn { 6em } { 申请学位类别 }
@@ -956,21 +977,21 @@
 +          {
 +            \centering \rmfamily \zihao { 2 } \bfseries
 +            \dim_set:Nn \baselineskip { 30bp } \l__xdu_title_en_str
-+          }
+           }
+-        \bool_if:NT \l__xdu_pro
 +        \__xdu_form_block:nnnn { 77.9 } { 270.5 } { 439.4 }
-+          {
+           {
+-            Supervisor:~ \__xdu_en_title_supv:n { \l__xdu_supv_ent_en_str }
+-            Title:~ \__xdu_en_title_supv_t:n { \l__xdu_supv_ent_t_en_str } \\
 +            \centering \rmfamily \zihao { 3 } \dim_set:Nn \baselineskip { 30bp }
 +            A~\bool_if:NTF \l__xdu_master { thesis } { dissertation }~submitted~to\par
 +            XIDIAN~UNIVERSITY\par
 +            in~partial~fulfillment~of~the~requirements\par
 +            for~the~degree~of~\bool_if:NTF \l__xdu_master { Master } { Doctor~of~Philosophy }\par
 +            in~\bool_if:NTF \l__xdu_pro { \l__xdu_degree_en_str } { \l__xdu_major_en_str }
-           }
--        \bool_if:NT \l__xdu_pro
++          }
 +        \__xdu_form_block:nnnn { 62.65 } { \bool_if:NTF \l__xdu_pro { 611 } { 631 } } { 470 }
-           {
--            Supervisor:~ \__xdu_en_title_supv:n { \l__xdu_supv_ent_en_str }
--            Title:~ \__xdu_en_title_supv_t:n { \l__xdu_supv_ent_t_en_str } \\
++          {
 +            \centering \rmfamily \zihao { 3 } \dim_set:Nn \baselineskip { 30bp }
 +            By\par
 +            \strut \l__xdu_author_en_str \par
@@ -1069,17 +1090,17 @@
 +            \centering \rmfamily \zihao { 4 } \bfseries \dim_set:Nn \baselineskip { 20bp }
 +            西安电子科技大学\par
 +            学位论文独创性（或创新性）声明
-+          }
+           }
 +        \__xdu_form_block:nnnn { 85 } { 152.7 } { 439.4 }
-+          {
+           {
 +            \rmfamily \zihao { -4 } \dim_set:Nn \parindent { 2em }
 +            \dim_set:Nn \baselineskip { 20bp }
 +            秉承学校严谨的学风和优良的科学道德，本人声明所呈交的论文是我个人在导师指导下进行的研究工作及取得的研究成果。尽我所知，除了文中特别加以标注和致谢中所罗列的内容以外，论文中不包含其他人已经发表或撰写过的研究成果；也不包含为获得西安电子科技大学或其它教育机构的学位或证书而使用过的材料。与我一同工作的同事对本研究所做的任何贡献均已在论文中作了明确的说明并表示了谢意。
 +            \par
 +            学位论文若有不实之处，本人承担一切法律责任。
-           }
++          }
 +        \__xdu_form_block:nnnn { 85 } { 292.7 } { 365 }
-           {
++          {
 +            \rmfamily \zihao { -4 } \hspace{2em}
              \__xdu_statement_scan_sign:nnnn
 -              { 本人签名     } { \clist_item:Nn \l__xdu_statement_sign_clist { 1 } }
@@ -1226,7 +1247,7 @@
      \group_end:
      \cleardoublepage
    }
-@@ -2419,7 +2256,6 @@
+@@ -2419,7 +2277,6 @@
        { \__xdu_lang_switch:nn { 插图索引 } { List~of~Figures } }
      \__xdu_lang_switch:nn { } { \__xdu_add_zh_toc:nn { chapter } { 插图索引 } }
      \group_begin:
@@ -1234,7 +1255,7 @@
        \renewcommand { \addvspace } [1] { }
        \tl_set:Nn \cftfigpresnum {  \figurename \space }
        \dim_zero_new:N \l__xdu_lof_label_dim
-@@ -2430,7 +2266,7 @@
+@@ -2430,7 +2287,7 @@
        \dim_add:Nn \cftfignumwidth { \l__xdu_lof_label_num_max_dim }
        \dim_add:Nn \cftfignumwidth { .75em }
        \dim_set:Nn \cftfigindent { 0pt }
@@ -1243,7 +1264,7 @@
        \@starttoc { lof }
      \group_end:
      \cleardoublepage
-@@ -2441,7 +2277,6 @@
+@@ -2441,7 +2298,6 @@
        { \__xdu_lang_switch:nn { 表格索引 } { List~of~Tables } }
      \__xdu_lang_switch:nn { } { \__xdu_add_zh_toc:nn { chapter } { 表格索引 } }
      \group_begin:
@@ -1251,7 +1272,7 @@
        \renewcommand { \addvspace } [1] { }
        \tl_set:Nn \cfttabpresnum {  \tablename \space }
        \dim_zero_new:N \l__xdu_lot_label_dim
-@@ -2452,7 +2287,7 @@
+@@ -2452,7 +2308,7 @@
        \dim_add:Nn \cfttabnumwidth { \l__xdu_lot_label_num_max_dim }
        \dim_add:Nn \cfttabnumwidth { .75em }
        \dim_set:Nn \cfttabindent { 0pt }
@@ -1260,7 +1281,7 @@
        \@starttoc { lot }
      \group_end:
      \cleardoublepage
-@@ -2611,22 +2446,17 @@
+@@ -2611,22 +2467,17 @@
  \RenewDocumentCommand { \frontmatter } { } { }
  \cs_new:Npn \__xdu_frontmatter:
    {
@@ -1289,7 +1310,7 @@
        }
      \bool_if:NF \l__xdu_rm_title_page_bool
        {
-@@ -2653,9 +2483,11 @@
+@@ -2653,9 +2504,11 @@
            { \__xdu_statement: }
        }
      \__xdu_load_main_geometry:
@@ -1303,7 +1324,7 @@
      \bool_if:NF \l__xdu_rm_abstract_bool
        {
          \__xdu_lang_switch:nn
-@@ -2675,8 +2507,12 @@
+@@ -2675,8 +2528,12 @@
          \setcounter { tocdepth } { 2 }
          \__xdu_n_chapter_head:nn
            { \__xdu_lang_switch:nn { 目录            } { Contents } }
@@ -1318,7 +1339,7 @@
          \cleardoublepage
          \__xdu_lang_switch:nn { }
            {
-@@ -2693,11 +2529,13 @@
+@@ -2693,11 +2550,13 @@
  \cs_new:Npn \__xdu_mainmatter:
    {
      \__xdu_load_main_geometry:
@@ -1334,7 +1355,7 @@
      \__xdu_lang_switch:nn { }
        {
          \cs_new_eq:NN \__xdu_org_chapter:n \chapter
-@@ -2725,10 +2563,10 @@
+@@ -2725,10 +2584,10 @@
                { \numberline { \thesubsection } \IfNoValueTF { ##2 } { ##1 } { ##2 } }
            }
        }
@@ -1349,7 +1370,7 @@
    }
  \ctex_at_end_preamble:n
    {
-@@ -2745,7 +2583,7 @@
+@@ -2745,7 +2604,7 @@
              \begin { tblr }
                {
                  colspec = { @{ \skip_horizontal:N \l__xdu_bio_indent_dim } lX @{ } },
@@ -1358,7 +1379,7 @@
                }
            }
            {
-@@ -2771,6 +2609,19 @@
+@@ -2771,6 +2630,19 @@
        }
    }
  \RenewDocumentCommand { \backmatter } { } { }
@@ -1378,7 +1399,7 @@
  \cs_new:Npn \__xdu_backmatter:
    {
      \__xdu_appendix:
-@@ -2780,6 +2631,13 @@
+@@ -2780,6 +2652,13 @@
          \cs_set_eq:NN \section \__xdu_org_section:n
          \cs_set_eq:NN \subsection \__xdu_org_subsection:n
        }
@@ -1392,7 +1413,7 @@
      \bool_if:NF \l__xdu_rm_ref_bool
        {
          \cs_set:Npn \bibname { \__xdu_lang_switch:nn { 参考文献 } { Bibliography } }
-@@ -2801,16 +2659,16 @@
+@@ -2801,16 +2680,16 @@
              { \printbibliography }
          }
      \group_end:
@@ -1412,7 +1433,7 @@
            \ctexset
              {
                  section    / number = { \arabic { section } . },
-@@ -2819,7 +2677,7 @@
+@@ -2819,7 +2698,7 @@
                  subsection / format = { \rmfamily \zihao { 4 } \bfseries \raggedright }
              }
            \setcounter { section } { 0 }
@@ -1421,7 +1442,7 @@
          \group_end:
        }
      \bool_if:NF \l__xdu_rm_bio_bool
-@@ -2830,7 +2688,7 @@
+@@ -2830,7 +2709,7 @@
          \group_begin:
            \dim_set:Nn \parindent { 2 \ccwd }
            \rmfamily \zihao { -4 }

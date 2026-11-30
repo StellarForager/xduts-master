@@ -1968,11 +1968,26 @@
     \cleardoublepage
   }
 
-\cs_new_protected:Npn \__xdu_cover_field:nn #1#2
+\dim_new:N \l__xdu_cover_value_dim
+\dim_new:N \l__xdu_cover_measure_dim
+\cs_new_protected:Npn \__xdu_cover_measure:n #1
   {
-    { \CJKfamily { \CJKsfdefault } #1 }
-    \enskip
-    \__xdu_uline:n { #2 \rule[-2bp]{0pt}{0pt} \hspace{2em} }
+    \__xdu_get_text_width:Nn \l__xdu_cover_measure_dim { #1 }
+    \dim_set:Nn \l__xdu_cover_value_dim
+      { \dim_max:nn { \l__xdu_cover_value_dim } { \l__xdu_cover_measure_dim } }
+  }
+
+\cs_new_protected:Npn \__xdu_cover_field:nnn #1#2#3
+  {
+    \noindent
+    \hbox_to_wd:nn { #1 } { \CJKfamily { \CJKsfdefault } #2 \hfil }
+    \skip_horizontal:n { 0.5em }
+    \__xdu_uline:n
+      {
+        \skip_horizontal:n { 9em - #1 }
+        \hbox_to_wd:nn { \l__xdu_cover_value_dim }
+          { \hfil #3 \rule[-2bp]{0pt}{0pt} \hfil }
+      }
     \par
   }
 
@@ -1983,23 +1998,29 @@
         \__xdu_form_block:nnnn { 99.2 } { \bool_if:NTF \l__xdu_pro { 520.2 } { 548.5 } } { 425.2 }
           { \centering \rmfamily \bfseries \zihao { 2 } \dim_set:Nn \baselineskip { 30bp }
             \l__xdu_title_tl }
-        \__xdu_form_block:nnnn { 170.1 } { \bool_if:NTF \l__xdu_pro { 633.6 } { 676.1 } } { 300 }
+        \__xdu_form_block:nnnn { 0 } { \bool_if:NTF \l__xdu_pro { 633.6 } { 676.1 } } { 595.27559 }
           {
-            \rmfamily \bfseries \zihao { 4 } \dim_set:Nn \baselineskip { 30bp }
-            \__xdu_cover_field:nn { 作者姓名 } { \l__xdu_author_str }
-            \__xdu_cover_field:nn
+            \centering \rmfamily \bfseries \zihao { 4 } \dim_set:Nn \baselineskip { 30bp }
+            \dim_zero:N \l__xdu_cover_value_dim
+            \__xdu_cover_measure:n { \l__xdu_author_str }
+            \__xdu_cover_measure:n { \l__xdu_degree_str }
+            \__xdu_cover_measure:n { \l__xdu_supv_str \enskip \l__xdu_supv_t_str }
+            \str_if_empty:NF \l__xdu_supv_ii_str
+              { \__xdu_cover_measure:n { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str } }
+            \tl_if_empty:NF \l__xdu_supv_ent_str
+              { \__xdu_cover_measure:n { \l__xdu_supv_ent_str \enskip \l__xdu_supv_ent_t_str } }
+            \dim_add:Nn \l__xdu_cover_value_dim { 3em }
+            \__xdu_cover_field:nnn { 4em } { 作者姓名 } { \l__xdu_author_str }
+            \__xdu_cover_field:nnn { 9em }
               { \bool_if:NTF \l__xdu_pro { 学校导师姓名、职称 } { 指导教师姓名、职称 } }
               { \l__xdu_supv_str \enskip \l__xdu_supv_t_str }
             \str_if_empty:NF \l__xdu_supv_ii_str
-              {
-                \par\hspace{9em}\enskip
-                \__xdu_uline:n { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str \hspace{2em} }
-                \par
-              }
+              { \__xdu_cover_field:nnn { 9em } { }
+                  { \l__xdu_supv_ii_str \enskip \l__xdu_supv_ii_t_str } }
             \tl_if_empty:NF \l__xdu_supv_ent_str
-              { \__xdu_cover_field:nn { 企业导师姓名、职称 }
+              { \__xdu_cover_field:nnn { 9em } { 企业导师姓名、职称 }
                   { \l__xdu_supv_ent_str \enskip \l__xdu_supv_ent_t_str } }
-            \__xdu_cover_field:nn { 申请学位类别 } { \l__xdu_degree_str }
+            \__xdu_cover_field:nnn { 6em } { 申请学位类别 } { \l__xdu_degree_str }
           }
       }
   }
