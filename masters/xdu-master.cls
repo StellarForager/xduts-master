@@ -1476,7 +1476,7 @@
 \captionsetup [ subtable  ] { strut = on, skip = 0pt }
 \skip_set:Nn \intextsep    { 20bp }
 \skip_set:Nn \textfloatsep { 20bp }
-\skip_set:Nn \floatsep     { 20bp }
+\skip_set:Nn \floatsep     { 10bp }
 \DeclareCaptionFont { xdufixedline } { \dim_set:Nn \baselineskip { 20bp } }
 \captionsetup [ table ] { font = { customfont, xdufixedline }, position = top }
 \captionsetup [ figure ] { position = bottom }
