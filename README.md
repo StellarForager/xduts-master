@@ -76,6 +76,11 @@ Be sure to read the documentation (i.e., `xduts.pdf`) from the beginning in orde
 
 `xdulogo.pdf` should be placed in the same directory as `xduugthesis.cls`.
 
+## Credits
+
+- [note286/xduts](https://github.com/note286/xduts) — upstream XDUTS template and Xidian University emblem.
+- [fredqi/xduthesis](https://github.com/fredqi/xduthesis) — graduate cover calligraphy artwork (`xdubadge-gr.eps`).
+
 ## License
 
 XDUTS is subject to [the LaTeX Project Public License version 1.3c or later version](https://www.latex-project.org/lppl.txt).
