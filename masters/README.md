@@ -9,6 +9,10 @@
 3. 把章节放在 [chapters/](chapters/) 并在 [main.tex](main.tex) 中用 `\input` 按顺序引入。目录列出章、节和小节。正文第四级标题用 `\subsubsection`。
 4. 在 [references.bib](references.bib) 添加参考文献，在 [back/](back/) 填写附录、致谢和作者简介。每个附录用 `\chapter` 开始。无需附录时移除 `info/appendix`。归档版可通过 `info/statement-scan` 导入已签署的 A4 声明 PDF。
 
+## 封面
+
+电子封面默认使用 [研究生书法校名](https://github.com/fredqi/xduthesis/blob/3ad323e/xdubadge-gr.eps) 和 XDUTS 校徽。编译时请保留 [cover/](cover/) 目录。使用预印封面时，在文档类加载前定义 `\newcommand*{\XDUPreprintedCover}{}`，即可为预印标识留白。
+
 ## 编译
 
 推荐使用 TeX Live 2026 或当年的 MacTeX。在本目录运行下列命令，`latexmk` 会自动执行 XeLaTeX 和 Biber。

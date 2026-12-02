@@ -2012,6 +2012,16 @@
   {
     \__xdu_form_page:n
       {
+        % Electronic cover artwork. Define \XDUPreprintedCover for a preprinted cover.
+        \cs_if_exist:NF \XDUPreprintedCover
+          {
+            \put (297.638,-98)
+              { \makebox[0pt][c]{\raisebox{-\height}{\includegraphics[width=77mm]{cover/xdubadge-gr.pdf}}} }
+            \__xdu_form_block:nnnn { 0 } { 202 } { 595.27559 }
+              { \centering \rmfamily \bfseries \zihao{-1} \l__xdu_gr_type_tl 学位论文 }
+            \put (297.638,-258)
+              { \makebox[0pt][c]{\raisebox{-\height}{\includegraphics[width=44mm]{cover/xdulogo.pdf}}} }
+          }
         \__xdu_form_block:nnnn { 99.2 } { \bool_if:NTF \l__xdu_pro { 520.2 } { 548.5 } } { 425.2 }
           { \centering \rmfamily \bfseries \zihao { 2 } \dim_set:Nn \baselineskip { 30bp }
             \l__xdu_title_tl }

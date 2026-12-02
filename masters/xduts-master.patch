@@ -573,7 +573,7 @@
  \cs_new:Npn \__xdu_en_month:n #1
    {
      \str_case:Vn #1
-@@ -1915,474 +1969,295 @@
+@@ -1915,474 +1969,305 @@
          \clist_item:Nn \l__xdu_submit_date_clist { 1 }
        }
    }
@@ -675,6 +675,16 @@
 +  {
 +    \__xdu_form_page:n
 +      {
++        % Electronic cover artwork. Define \XDUPreprintedCover for a preprinted cover.
++        \cs_if_exist:NF \XDUPreprintedCover
++          {
++            \put (297.638,-98)
++              { \makebox[0pt][c]{\raisebox{-\height}{\includegraphics[width=77mm]{cover/xdubadge-gr.pdf}}} }
++            \__xdu_form_block:nnnn { 0 } { 202 } { 595.27559 }
++              { \centering \rmfamily \bfseries \zihao{-1} \l__xdu_gr_type_tl 学位论文 }
++            \put (297.638,-258)
++              { \makebox[0pt][c]{\raisebox{-\height}{\includegraphics[width=44mm]{cover/xdulogo.pdf}}} }
++          }
 +        \__xdu_form_block:nnnn { 99.2 } { \bool_if:NTF \l__xdu_pro { 520.2 } { 548.5 } } { 425.2 }
 +          { \centering \rmfamily \bfseries \zihao { 2 } \dim_set:Nn \baselineskip { 30bp }
 +            \l__xdu_title_tl }
@@ -1264,7 +1274,7 @@
      \group_end:
      \cleardoublepage
    }
-@@ -2419,7 +2294,6 @@
+@@ -2419,7 +2304,6 @@
        { \__xdu_lang_switch:nn { 插图索引 } { List~of~Figures } }
      \__xdu_lang_switch:nn { } { \__xdu_add_zh_toc:nn { chapter } { 插图索引 } }
      \group_begin:
@@ -1272,7 +1282,7 @@
        \renewcommand { \addvspace } [1] { }
        \tl_set:Nn \cftfigpresnum {  \figurename \space }
        \dim_zero_new:N \l__xdu_lof_label_dim
-@@ -2430,7 +2304,7 @@
+@@ -2430,7 +2314,7 @@
        \dim_add:Nn \cftfignumwidth { \l__xdu_lof_label_num_max_dim }
        \dim_add:Nn \cftfignumwidth { .75em }
        \dim_set:Nn \cftfigindent { 0pt }
@@ -1281,7 +1291,7 @@
        \@starttoc { lof }
      \group_end:
      \cleardoublepage
-@@ -2441,7 +2315,6 @@
+@@ -2441,7 +2325,6 @@
        { \__xdu_lang_switch:nn { 表格索引 } { List~of~Tables } }
      \__xdu_lang_switch:nn { } { \__xdu_add_zh_toc:nn { chapter } { 表格索引 } }
      \group_begin:
@@ -1289,7 +1299,7 @@
        \renewcommand { \addvspace } [1] { }
        \tl_set:Nn \cfttabpresnum {  \tablename \space }
        \dim_zero_new:N \l__xdu_lot_label_dim
-@@ -2452,7 +2325,7 @@
+@@ -2452,7 +2335,7 @@
        \dim_add:Nn \cfttabnumwidth { \l__xdu_lot_label_num_max_dim }
        \dim_add:Nn \cfttabnumwidth { .75em }
        \dim_set:Nn \cfttabindent { 0pt }
@@ -1298,7 +1308,7 @@
        \@starttoc { lot }
      \group_end:
      \cleardoublepage
-@@ -2611,22 +2484,17 @@
+@@ -2611,22 +2494,17 @@
  \RenewDocumentCommand { \frontmatter } { } { }
  \cs_new:Npn \__xdu_frontmatter:
    {
@@ -1327,7 +1337,7 @@
        }
      \bool_if:NF \l__xdu_rm_title_page_bool
        {
-@@ -2653,9 +2521,11 @@
+@@ -2653,9 +2531,11 @@
            { \__xdu_statement: }
        }
      \__xdu_load_main_geometry:
@@ -1341,7 +1351,7 @@
      \bool_if:NF \l__xdu_rm_abstract_bool
        {
          \__xdu_lang_switch:nn
-@@ -2675,8 +2545,12 @@
+@@ -2675,8 +2555,12 @@
          \setcounter { tocdepth } { 2 }
          \__xdu_n_chapter_head:nn
            { \__xdu_lang_switch:nn { 目录            } { Contents } }
@@ -1356,7 +1366,7 @@
          \cleardoublepage
          \__xdu_lang_switch:nn { }
            {
-@@ -2693,11 +2567,13 @@
+@@ -2693,11 +2577,13 @@
  \cs_new:Npn \__xdu_mainmatter:
    {
      \__xdu_load_main_geometry:
@@ -1372,7 +1382,7 @@
      \__xdu_lang_switch:nn { }
        {
          \cs_new_eq:NN \__xdu_org_chapter:n \chapter
-@@ -2725,10 +2601,10 @@
+@@ -2725,10 +2611,10 @@
                { \numberline { \thesubsection } \IfNoValueTF { ##2 } { ##1 } { ##2 } }
            }
        }
@@ -1387,7 +1397,7 @@
    }
  \ctex_at_end_preamble:n
    {
-@@ -2745,7 +2621,7 @@
+@@ -2745,7 +2631,7 @@
              \begin { tblr }
                {
                  colspec = { @{ \skip_horizontal:N \l__xdu_bio_indent_dim } lX @{ } },
@@ -1396,7 +1406,7 @@
                }
            }
            {
-@@ -2771,6 +2647,19 @@
+@@ -2771,6 +2657,19 @@
        }
    }
  \RenewDocumentCommand { \backmatter } { } { }
@@ -1416,7 +1426,7 @@
  \cs_new:Npn \__xdu_backmatter:
    {
      \__xdu_appendix:
-@@ -2780,6 +2669,13 @@
+@@ -2780,6 +2679,13 @@
          \cs_set_eq:NN \section \__xdu_org_section:n
          \cs_set_eq:NN \subsection \__xdu_org_subsection:n
        }
@@ -1430,7 +1440,7 @@
      \bool_if:NF \l__xdu_rm_ref_bool
        {
          \cs_set:Npn \bibname { \__xdu_lang_switch:nn { 参考文献 } { Bibliography } }
-@@ -2801,16 +2697,16 @@
+@@ -2801,16 +2707,16 @@
              { \printbibliography }
          }
      \group_end:
@@ -1450,7 +1460,7 @@
            \ctexset
              {
                  section    / number = { \arabic { section } . },
-@@ -2819,7 +2715,7 @@
+@@ -2819,7 +2725,7 @@
                  subsection / format = { \rmfamily \zihao { 4 } \bfseries \raggedright }
              }
            \setcounter { section } { 0 }
@@ -1459,7 +1469,7 @@
          \group_end:
        }
      \bool_if:NF \l__xdu_rm_bio_bool
-@@ -2830,7 +2726,7 @@
+@@ -2830,7 +2736,7 @@
          \group_begin:
            \dim_set:Nn \parindent { 2 \ccwd }
            \rmfamily \zihao { -4 }
