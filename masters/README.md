@@ -11,7 +11,7 @@
 
 ## 封面
 
-电子封面默认使用 [研究生书法校名](https://github.com/fredqi/xduthesis/blob/3ad323e/xdubadge-gr.eps) 和 XDUTS 校徽。编译时请保留 [cover/](cover/) 目录。使用预印封面时，在文档类加载前定义 `\newcommand*{\XDUPreprintedCover}{}`，即可为预印标识留白。
+电子封面默认使用西安电子科技大学视觉识别系统中的中文全称书法横排和标准红色白底校徽，两份矢量素材均提取自 `西电标志及组合.cdr`。编译时请保留 [cover/](cover/) 目录。使用预印封面时，在文档类加载前定义 `\newcommand*{\XDUPreprintedCover}{}`，即可为预印标识留白。
 
 ## 编译
 

@@ -78,8 +78,9 @@ Be sure to read the documentation (i.e., `xduts.pdf`) from the beginning in orde
 
 ## Credits
 
-- [note286/xduts](https://github.com/note286/xduts) — upstream XDUTS template and Xidian University emblem.
-- [fredqi/xduthesis](https://github.com/fredqi/xduthesis) — graduate cover calligraphy artwork (`xdubadge-gr.eps`).
+- [note286/xduts](https://github.com/note286/xduts) — upstream XDUTS template.
+- [fredqi/xduthesis](https://github.com/fredqi/xduthesis) — reference for the electronic graduate cover layout.
+- Xidian University Visual Identity System — red university emblem and horizontal Chinese calligraphy used on the master’s electronic cover.
 
 ## License
 
