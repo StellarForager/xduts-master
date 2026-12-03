@@ -1742,6 +1742,9 @@
     \cs_set:Npn \arraystretch { 1 }
     \hbox_set:Nn \strutbox { \rule[-5.5bp]{0pt}{20bp} }
   }
+% Centre a multiline cell on the text axis and keep its baselines clear of rules.
+\NewDocumentCommand \XDUStackedCell { m }
+  { \ensuremath { \vcenter { \kern 1.5bp \hbox { \shortstack[c] { #1 } } \kern 1.5bp } } }
 \NewDocumentEnvironment { XDUGlossary } { m }
   {
     \bool_set_true:N \l__xdu_glossary_table_bool
